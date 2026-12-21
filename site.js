@@ -53,6 +53,10 @@
       var v = dict[el.dataset.alt]
       if (v != null) el.setAttribute('alt', v)
     })
+    document.querySelectorAll('[data-alt-it]').forEach(function (el) {   // testo alternativo scritto sull'immagine, lingua per lingua
+      var v = el.getAttribute('data-alt-' + lang) || el.getAttribute('data-alt-it')
+      el.setAttribute('alt', v)
+    })
     if (dict.title) document.title = dict.title
   }
 

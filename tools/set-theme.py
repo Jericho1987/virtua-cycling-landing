@@ -8,10 +8,10 @@
 
 Cosa fa:
   1. theme.css   -> attiva il blocco palette scelto e commenta gli altri
-  2. icon.png    <- Icon/<Tema>/icon.png
-     images/screen{1,2,3}.png <- images/<Tema>/screen{1,2,3}.png
+  2. icon.png, logo.png <- Icon/<Tema>/ (stesso logo dell'app per tutti i temi)
+     images/shots/<nome>.png <- images/<Tema>/<nome>.png (vedi SHOTS; se manca, quella del Giro)
   3. asset derivati (servono alle pagine, non vanno modificati a mano):
-     icon-192.png, images/screen{n}-400.webp, images/screen{n}-800.webp
+     icon-192.png, logo-192.png, images/<nome>-400.webp, images/<nome>-800.webp
   4. images/og-image.jpg (anteprima social) da tools/og-template.html,
      se trova Chrome/Chromium/Firefox; altrimenti stampa un promemoria.
 
@@ -49,28 +49,37 @@ def toggle_palette(active_index):
     path.write_text(out.rstrip() + '\n')
 
 
+# Schermate dell'app usate dal sito: images/<Tema>/<nome>.png. Se un tema non ha la sua versione si usa quella del Giro
+# (le schermate vanno rifatte dall'app con quel tema attivo: dim_app_config.active_theme_id).
+SHOTS = ['hero-1', 'hero-2', 'hero-3', 'feat-tappa', 'feat-scout', 'feat-video', 'feat-sfide', 'feat-avatar']
+
+
 def copy_theme_assets(folder):
-    src_icon = ROOT / 'Icon' / folder / 'icon.png'
-    if not src_icon.exists():
-        sys.exit('manca %s' % src_icon.relative_to(ROOT))
-    shutil.copyfile(src_icon, ROOT / 'icon.png')
-    for n in (1, 2, 3):
-        src = ROOT / 'images' / folder / ('screen%d.png' % n)
+    for name in ('icon.png', 'logo.png'):
+        src = ROOT / 'Icon' / folder / name
         if not src.exists():
             sys.exit('manca %s' % src.relative_to(ROOT))
-        shutil.copyfile(src, ROOT / 'images' / ('screen%d.png' % n))
+        shutil.copyfile(src, ROOT / name)
+    for name in SHOTS:
+        src = ROOT / 'images' / folder / (name + '.png')
+        if not src.exists():
+            src = ROOT / 'images' / 'Giro' / (name + '.png')
+            print('  %s: manca la versione %s, uso quella del Giro' % (name, folder))
+        shutil.copyfile(src, ROOT / 'images' / 'shots' / (name + '.png'))
 
 
 def build_derived():
     from PIL import Image
     icon = Image.open(ROOT / 'icon.png').convert('RGBA')
     icon.resize((192, 192), Image.LANCZOS).save(ROOT / 'icon-192.png', optimize=True)
-    for n in (1, 2, 3):
-        im = Image.open(ROOT / 'images' / ('screen%d.png' % n)).convert('RGBA')
+    logo = Image.open(ROOT / 'logo.png').convert('RGBA')
+    logo.resize((192, 192), Image.LANCZOS).save(ROOT / 'logo-192.png', optimize=True)
+    for name in SHOTS:
+        im = Image.open(ROOT / 'images' / 'shots' / (name + '.png')).convert('RGB')
         for w in (400, 800):
             h = round(im.height * w / im.width)
             im.resize((w, h), Image.LANCZOS).save(
-                ROOT / 'images' / ('screen%d-%d.webp' % (n, w)), quality=82, method=6)
+                ROOT / 'images' / ('%s-%d.webp' % (name, w)), quality=82, method=6)
 
 
 def build_og():
@@ -109,9 +118,9 @@ def main():
         folder, idx = THEMES[arg]
         toggle_palette(idx)
         copy_theme_assets(folder)
-        print('tema %s attivato (theme.css, icon.png, images/screen*.png)' % arg)
+        print('tema %s attivato (theme.css, icon.png, logo.png, schermate)' % arg)
     build_derived()
-    print('asset derivati generati (icon-192.png, screen*-400/800.webp)')
+    print('asset derivati generati (icon-192.png, logo-192.png, schermate -400/-800.webp)')
     if build_og():
         print('images/og-image.jpg rigenerata')
     else:
