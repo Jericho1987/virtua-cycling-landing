@@ -169,7 +169,7 @@ footer { background: var(--dark); border-top: 1px solid var(--line); padding: 60
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
 }
 .footer-copy { color: var(--gray); font-size: 13px; }
-.footer-copy a { color: var(--accent-text); text-decoration: none; }
+.footer-copy a { color: var(--accent-text); text-decoration: none; display: inline-block; padding: 10px 4px; margin: -10px 0; } /* area di tocco piu' alta senza spostare il testo */
 .footer-copy a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* footer compatto delle pagine documento */
 .doc-footer { background: none; padding: 24px 24px 32px; text-align: center; }
@@ -240,6 +240,12 @@ main.doc.wide { max-width: 820px; }
 .note i, .highlight i { color: var(--accent-text); margin-right: 6px; }
 
 .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 10px; border: 1px solid var(--line); }
+/* tabelle larghe sul telefono: ombra sul bordo destro finche' c'e' altro da scorrere (solo CSS, si spegne a fine corsa) */
+.table-wrap {
+  background:
+    linear-gradient(to left, var(--black, #0d0d0d) 30%, transparent) right center / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 100% 50%, rgba(var(--accent-rgb), .45), transparent) right center / 14px 100% no-repeat scroll;
+}
 table { width: 100%; border-collapse: collapse; }
 th {
   background: var(--dark2); color: var(--accent-text); font-family: var(--font-display);

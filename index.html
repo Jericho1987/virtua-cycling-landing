@@ -128,7 +128,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="preload" as="image" type="image/webp" imagesrcset="images/hero-2-400.webp 400w, images/hero-2-800.webp 800w" imagesizes="(max-width: 624px) 32vw, 200px" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="images/hero-2-400.webp 400w, images/hero-2-800.webp 800w" imagesizes="(max-width: 560px) 58vw, (max-width: 624px) 32vw, 200px" fetchpriority="high">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="site.css">
 <style>
@@ -421,6 +421,15 @@
   @media (max-width: 900px) {
     .faq-layout { grid-template-columns: 1fr; gap: 32px; }
   }
+  @media (max-width: 560px) {
+    /* telefono: il centrale piu' grande, i laterali dietro a ventaglio (prima il centrale era largo ~115px e illeggibile) */
+    .screens-row { gap: 0; }
+    .screen-phone.main { width: min(58vw, 230px); border-radius: 28px; }
+    .screen-phone.side { width: min(36vw, 150px); border-radius: 22px; opacity: .55; position: relative; z-index: 0; margin-bottom: 18px; }
+    .screen-phone.side:first-child { margin-right: max(-16vw, -70px); }
+    .screen-phone.side:last-child { margin-left: max(-16vw, -70px); }
+    .phone-float { position: relative; z-index: 1; }
+  }
   @media (max-width: 640px) {
     .features-grid { grid-template-columns: 1fr; }
     .feature-card, .feature-card.big, .feature-card:nth-child(5), .feature-card:nth-child(6) { grid-column: span 1; grid-row: span 1; padding: 28px; }
@@ -501,15 +510,15 @@
   <div class="hero-screens">
     <div class="screens-row">
       <div class="screen-phone side reveal">
-        <img src="images/hero-1-400.webp" srcset="images/hero-1-400.webp 400w, images/hero-1-800.webp 800w" sizes="(max-width: 666px) 24vw, 160px" width="1206" height="2622" decoding="async" data-alt="a1" alt="Classifica della lega">
+        <img src="images/hero-1-400.webp" srcset="images/hero-1-400.webp 400w, images/hero-1-800.webp 800w" sizes="(max-width: 560px) 150px, (max-width: 666px) 24vw, 160px" width="1206" height="2622" decoding="async" data-alt="a1" alt="Classifica della lega">
       </div>
       <div class="phone-float">
         <div class="screen-phone main reveal" data-tilt>
-          <img src="images/hero-2-400.webp" srcset="images/hero-2-400.webp 400w, images/hero-2-800.webp 800w" sizes="(max-width: 624px) 32vw, 200px" width="1206" height="2622" decoding="async" fetchpriority="high" data-alt="a2" alt="La pick della tappa con il profilo altimetrico">
+          <img src="images/hero-2-400.webp" srcset="images/hero-2-400.webp 400w, images/hero-2-800.webp 800w" sizes="(max-width: 560px) 58vw, (max-width: 624px) 32vw, 200px" width="1206" height="2622" decoding="async" fetchpriority="high" data-alt="a2" alt="La pick della tappa con il profilo altimetrico">
         </div>
       </div>
       <div class="screen-phone side reveal">
-        <img src="images/hero-3-400.webp" srcset="images/hero-3-400.webp 400w, images/hero-3-800.webp 800w" sizes="(max-width: 666px) 24vw, 160px" width="1206" height="2622" decoding="async" data-alt="a3" alt="Com'è andata la tua pick">
+        <img src="images/hero-3-400.webp" srcset="images/hero-3-400.webp 400w, images/hero-3-800.webp 800w" sizes="(max-width: 560px) 150px, (max-width: 666px) 24vw, 160px" width="1206" height="2622" decoding="async" data-alt="a3" alt="Com'è andata la tua pick">
       </div>
     </div>
   </div>
